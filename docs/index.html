@@ -9,11 +9,49 @@
   <link rel="icon" href="data:,">
   <link rel="preload" as="image" imagesrcset="assets/title-home.webp 1086w, assets/title.webp 2172w" imagesizes="(max-aspect-ratio: 1/1) min(69vw,32vh), (max-width: 620px) min(69vw,32vh), min(42vw,78vh)">
   <link rel="preload" href="assets/serif.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=firstpaint3">
-  <link rel="preload" href="assets/home-scale.webp" as="image">
-  <link rel="preload" href="assets/home-swatches.webp" as="image">
+  <style>
+    html,body{margin:0;background:#07172a}
+    body[data-loading] #scenery,body[data-loading] #theatre{opacity:0;pointer-events:none}
+    #wishLoader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 44%,#143348 0%,#0a2133 32%,#07172a 70%);color:#e8d4a4;opacity:1;transition:opacity .5s ease;overflow:hidden}
+    #wishLoader[hidden],#wishLoader [hidden]{display:none!important}
+    #wishLoader.fade{opacity:0;pointer-events:none}
+    #wishLoader .loading-inner{text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px;transform:translateY(-3vh);font-family:"Songti SC","Noto Serif CJK SC","Microsoft YaHei",serif}
+    #wishLoader .loading-emblem{width:clamp(108px,20vw,152px);height:auto;overflow:visible;filter:drop-shadow(0 0 18px #d7b66d3d)}
+    #wishLoader .loading-orbit{transform-origin:60px 60px;animation:wishOrbit 6s linear infinite}
+    #wishLoader .loading-scale{transform-origin:60px 60px;animation:wishScale 2.8s ease-in-out infinite}
+    #wishLoader .loading-title{font-size:clamp(19px,4.8vw,24px);font-weight:500;letter-spacing:.28em;padding-left:.28em;color:#f1ddb0}
+    #wishLoader .loading-status{margin:0;min-height:1.4em;letter-spacing:.12em;font-size:13px;color:#b6b3a6}
+    #wishLoader #loaderRetry{border:1px solid #cbb07d80;border-radius:30px;padding:9px 25px;color:#f3d9a2;background:#122c3c;cursor:pointer;font:inherit;font-size:13px;letter-spacing:.12em}
+    @keyframes wishOrbit{to{transform:rotate(360deg)}}
+    @keyframes wishScale{0%,100%{opacity:.65;transform:translateY(1px) scale(.95)}50%{opacity:1;transform:translateY(-3px) scale(1.04)}}
+    @media(prefers-reduced-motion:reduce){#wishLoader .loading-orbit,#wishLoader .loading-scale{animation:none}#wishLoader{transition:none}}
+  </style>
+  <link id="wishStyle" rel="stylesheet" href="style.css?v=loader1" media="print" onload="this.media='all'">
+  <link rel="preload" href="wish.js?v=loader1" as="script" fetchpriority="high">
 </head>
-<body data-boot>
+<body data-loading>
+  <div id="wishLoader" aria-label="正在加载一鳞一愿" role="status" aria-live="polite">
+    <div class="loading-inner">
+      <svg class="loading-emblem" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <defs><linearGradient id="loadingGold" x1="35" y1="27" x2="92" y2="94" gradientUnits="userSpaceOnUse"><stop stop-color="#fff1c5"/><stop offset=".55" stop-color="#d4b47a"/><stop offset="1" stop-color="#669d9f"/></linearGradient></defs>
+        <circle cx="60" cy="60" r="48" stroke="#c9b17e" stroke-opacity=".15" stroke-width=".7"/>
+        <g class="loading-orbit">
+          <circle cx="60" cy="60" r="48" stroke="url(#loadingGold)" stroke-width="1.2" stroke-dasharray="80 220" stroke-linecap="round"/>
+          <path d="M60 7 62.6 12 60 17 57.4 12Z" fill="#f6dba5" stroke="none"/>
+          <circle cx="60" cy="108" r="1.8" fill="#bfb995" stroke="none"/>
+        </g>
+        <g class="loading-scale" stroke="url(#loadingGold)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M38 32Q60 47 82 32Q89 53 78 71Q68 85 60 91Q52 85 42 71Q31 53 38 32Z" fill="#1d4a50" fill-opacity=".25"/>
+          <path d="M38 47Q60 62 82 47M37 58Q60 74 83 58M43 71Q60 82 77 71M60 46V91" opacity=".78"/>
+          <path d="M60 47 63 55 60 63 57 55Z" fill="#e8cca0" stroke="none"/>
+        </g>
+      </svg>
+      <div class="loading-title">一鳞一愿</div>
+      <p class="loading-status" id="loaderStatus">正在唤醒龙鳞…</p>
+      <button type="button" id="loaderRetry" hidden>重新加载</button>
+      <noscript><p class="loading-status">请启用 JavaScript 后重试。</p></noscript>
+    </div>
+  </div>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol viewBox="0 0 24 24" id="book"><path d="M3.5 4.3C6.3 3.9 10 4.5 12 6.3C14.2 4.5 17.3 4.1 20.5 4.3V18c-3.2-.2-6.2.2-8.5 2.1-2.1-1.9-5.9-2.5-8.5-2.1ZM12 6.3v13.8M6 8l3.4.8M6 11l3.4.9M18 8l-3.4.8M18 11l-3.4.9"/></symbol>
     <symbol viewBox="0 0 32 18" id="arrow"><path d="M.7 9h29M21.8 3.5C23.2 6.6 27.5 8.4 30 9c-2.5.7-6.9 2.4-8.2 5.6"/></symbol>
@@ -43,7 +81,7 @@
     <canvas id="stratus"></canvas>
     <div id="glaze"></div>
   </div>
-  <main id="theatre" data-page="choose">
+  <main id="theatre" data-page="choose" inert>
     <header>
       <button class="logo" id="about" aria-label="故事缘起" title="故事缘起"><canvas id="insignia" width="224" height="224" aria-hidden="true"></canvas></button>
       <div class="utilities">
@@ -56,7 +94,7 @@
         </button>
       </div>
     </header>
-    <button id="gem" aria-label="翻看鳞背" title="拖动或轻点翻面" aria-pressed="false"><img class="home-scale" alt="" src="assets/home-scale.webp"></button>
+    <button id="gem" aria-label="翻看鳞背" title="拖动或轻点翻面" aria-pressed="false"></button>
     <canvas id="dust" aria-hidden="true"></canvas>
     <section class="page home" id="choose" aria-labelledby="name">
       <div class="lead">
@@ -65,7 +103,7 @@
         <p class="intro">选一片龙鳞，托应龙捎去心愿。</p>
         <button class="primary" id="begin">许下心愿<svg class="arr"><use href="#arrow"/></svg></button>
       </div>
-      <div id="selections" role="group" aria-label="选择龙鳞"><button type="button" aria-label="平安" aria-pressed="true" style="--hue:#87fce4;--swatch:0%"><i class="home-swatch" aria-hidden="true"></i><span>平安</span></button><button type="button" aria-label="前程" aria-pressed="false" style="--hue:#ffda85;--swatch:25%"><i class="home-swatch" aria-hidden="true"></i><span>前程</span></button><button type="button" aria-label="相守" aria-pressed="false" style="--hue:#ffa39b;--swatch:50%"><i class="home-swatch" aria-hidden="true"></i><span>相守</span></button><button type="button" aria-label="团圆" aria-pressed="false" style="--hue:#d8efff;--swatch:75%"><i class="home-swatch" aria-hidden="true"></i><span>团圆</span></button><button type="button" aria-label="自在" aria-pressed="false" style="--hue:#dec0ff;--swatch:100%"><i class="home-swatch" aria-hidden="true"></i><span>自在</span></button></div>
+      <div id="selections" role="group" aria-label="选择龙鳞"><button type="button" aria-label="平安" aria-pressed="true" style="--hue:#87fce4"><span>平安</span></button><button type="button" aria-label="前程" aria-pressed="false" style="--hue:#ffda85"><span>前程</span></button><button type="button" aria-label="相守" aria-pressed="false" style="--hue:#ffa39b"><span>相守</span></button><button type="button" aria-label="团圆" aria-pressed="false" style="--hue:#d8efff"><span>团圆</span></button><button type="button" aria-label="自在" aria-pressed="false" style="--hue:#dec0ff"><span>自在</span></button></div>
       <button id="origin" class="edge"><svg><use href="#spark"/></svg>缘起</button>
       <button id="turnHint" class="edge"><svg><use href="#tilt"/></svg><span>拖动翻看鳞背</span></button>
     </section>
@@ -191,36 +229,37 @@
   <audio id="chime" src="assets/jade.mp3" preload="none"></audio>
   <script>
   (() => {
-    let pending=null,started=false;
     const get=id=>document.getElementById(id);
-    if(location.origin==='https://asteroid-1.github.io')get('browse').hidden=false;
-    function hold(e){
-      const button=e.target.closest('button');
-      if(!button)return;
-      e.preventDefault();e.stopImmediatePropagation();pending=button;
-      const msg=get('message');msg.textContent='正在准备龙鳞…';msg.classList.add('show');
-    }
-    document.addEventListener('click',hold,true);
+    const loader=get('wishLoader'),status=get('loaderStatus'),retry=get('loaderRetry'),css=get('wishStyle');
+    let ready=false,started=false;
+    const fail=message=>{
+      if(ready)return;
+      status.textContent=message;retry.hidden=false;
+    };
+    retry.addEventListener('click',()=>location.reload());
+    const timeout=setTimeout(()=>fail('加载时间较长，可稍候或重新加载'),25000);
+    window.addEventListener('wish:failed',()=>fail('龙鳞未能加载，请重新加载'),{once:true});
     window.addEventListener('wish:ready',()=>{
-      document.body.removeAttribute('data-boot');
-      document.removeEventListener('click',hold,true);
-      get('message').classList.remove('show');
-      if(pending?.isConnected)pending.click();
+      ready=true;clearTimeout(timeout);
+      document.body.removeAttribute('data-loading');
+      get('theatre').inert=false;
+      loader.classList.add('fade');
+      const hide=()=>{loader.hidden=true};
+      loader.addEventListener('transitionend',hide,{once:true});
+      setTimeout(hide,550);
     },{once:true});
     function start(){
       if(started)return;started=true;
-      const echo=new Image();echo.decoding='async';echo.fetchPriority='high';
-      window.__wishEcho=echo;echo.src='assets/pose-2.webp';
       const script=document.createElement('script');
-      script.src='wish.js?v=firstpaint3';script.async=true;
-      script.onerror=()=>{
-        const msg=get('message');msg.textContent='龙鳞加载失败，请刷新后重试。';msg.classList.add('show');
-      };
+      script.src='wish.js?v=loader1';script.async=true;
+      script.onerror=()=>fail('龙鳞未能加载，请重新加载');
       document.head.append(script);
     }
-    const afterPaint=()=>requestAnimationFrame(()=>requestAnimationFrame(start));
-    if(document.readyState==='complete')afterPaint();
-    else window.addEventListener('load',afterPaint,{once:true});
+    // Download the full original scale in parallel with the cover, but wait
+    // until CSS is applied before initialising the responsive canvas.
+    if(css.media==='all')start();
+    else css.addEventListener('load',()=>{css.media='all';start()},{once:true});
+    css.addEventListener('error',()=>fail('页面资源未能加载，请重新加载'),{once:true});
   })();
   </script>
   <noscript>请启用 JavaScript，选一片应龙的鳞。</noscript>
