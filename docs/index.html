@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07172a">
+  <meta name="description" content="应龙留给人间五片龙鳞。选一片喜欢的，把心愿交给它，留一张属于自己的愿笺。">
+  <title>一鳞一愿 · 应龙</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="assets/pose-2.webp" as="image">
+  <link rel="preload" href="assets/title.webp" as="image">
+  <link rel="preload" href="assets/serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="assets/muscles.js" defer></script>
+  <script src="assets/flight.js" defer></script>
+  <script src="wish.js" defer></script>
+  <script src="assets/meshopt.js" defer></script>
+  <script src="assets/yinglong.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol viewBox="0 0 24 24" id="book"><path d="M3.5 4.3C6.3 3.9 10 4.5 12 6.3C14.2 4.5 17.3 4.1 20.5 4.3V18c-3.2-.2-6.2.2-8.5 2.1-2.1-1.9-5.9-2.5-8.5-2.1ZM12 6.3v13.8M6 8l3.4.8M6 11l3.4.9M18 8l-3.4.8M18 11l-3.4.9"/></symbol>
+    <symbol viewBox="0 0 32 18" id="arrow"><path d="M.7 9h29M21.8 3.5C23.2 6.6 27.5 8.4 30 9c-2.5.7-6.9 2.4-8.2 5.6"/></symbol>
+    <symbol viewBox="0 0 28 28" id="cross"><path d="M6 6l16 16M6 22 22 6"/></symbol>
+    <symbol viewBox="0 0 24 24" id="spark"><path d="M12 1.5Q13 11 22 12Q13 13 12 22.5Q11 13 2 12Q11 11 12 1.5Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol viewBox="0 0 24 24" id="swap"><path d="M4 11a8 8 0 0 1 13-5l2 2M19 3v5h-5M20 13A8 8 0 0 1 7 18l-2-2M5 21v-5h5"/></symbol>
+    <symbol viewBox="0 0 24 24" id="save"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol viewBox="0 0 28 24" id="tilt"><path d="M8 8Q4 9 3 12q0 4 11 4t11-4q0-2-5-4M12 13l3 3-3 3M14 2v10M14 20v2"/></symbol>
+    <symbol viewBox="0 0 24 24" id="ink"><path d="M5 18c2-2-1-5 4-6l10-10 2 2-10 10c-1 5-4 2-6 4ZM9 12l2 2M4 21h16"/></symbol>
+    <symbol viewBox="0 0 24 24" id="send"><path d="m2 10 20-7-8 18-3-8-9-3Zm9 3L22 3"/></symbol>
+    <symbol viewBox="0 0 24 24" id="check"><path d="m4 12 6 6L21 6"/></symbol>
+  </svg>
+  <div id="scenery" aria-hidden="true">
+    <picture>
+      <source media="(max-aspect-ratio: 1/1), (max-width: 620px) and (min-height: 560px)" srcset="assets/night-tall.webp">
+      <img id="night" src="assets/night.webp" alt="" fetchpriority="high">
+    </picture>
+    <img id="channel" alt="" src="assets/channel.webp" decoding="async">
+    <img id="heights" alt="" src="assets/heights.webp" decoding="async">
+    <div class="wash"></div>
+    <canvas id="sky"></canvas>
+    <div id="flier">
+      <canvas id="dragon" hidden></canvas>
+      <canvas id="softBody" hidden></canvas>
+      <img id="preflight" alt="" hidden>
+    </div>
+    <canvas id="stratus"></canvas>
+    <div id="glaze"></div>
+  </div>
+  <main id="theatre" data-page="choose">
+    <header>
+      <button class="logo" id="about" aria-label="故事缘起" title="故事缘起"><canvas id="insignia" width="224" height="224" aria-hidden="true"></canvas></button>
+      <div class="utilities">
+        <button id="browse" aria-label="星图" hidden><svg viewBox="0 0 28 26" aria-hidden="true"><path d="m3 17 5-12 13 4 4 11-10-2-6 5"/><g fill="currentColor" stroke="none"><circle cx="3" cy="17" r="2"/><circle cx="8" cy="5" r="2.5"/><circle cx="21" cy="9" r="2.2"/><circle cx="25" cy="20" r="1.8"/><circle cx="15" cy="18" r="2.2"/><circle cx="9" cy="23" r="1.8"/></g></svg>星图</button>
+        <button id="openBook" aria-haspopup="dialog"><svg><use href="#book"/></svg>愿簿<i id="bookDot" hidden></i></button>
+        <i class="divide"></i>
+        <button id="projection" aria-label="连续播放" title="连续播放"><svg viewBox="0 0 20 20" aria-hidden="true"><path id="playIcon" d="M6 3.5L16 10 6 16.5Z" stroke-width="2.2"/></svg></button>
+        <button id="sound" aria-pressed="false" aria-label="开启声音" title="开启声音">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </button>
+      </div>
+    </header>
+    <button id="gem" aria-label="翻看鳞背" title="拖动或轻点翻面" aria-pressed="false"></button>
+    <canvas id="dust" aria-hidden="true"></canvas>
+    <section class="page home" id="choose" aria-labelledby="name">
+      <div class="lead">
+        <h1 id="name"><img id="titleArt" src="assets/title.webp" fetchpriority="high" alt="一鳞一愿"><span class="seal" aria-hidden="true">應龍</span></h1>
+        <p class="en" lang="en"><i></i>A Scale, A Wish<i></i></p>
+        <p class="intro">选一片龙鳞，托应龙捎去心愿。</p>
+        <button class="primary" id="begin">许下心愿<svg class="arr"><use href="#arrow"/></svg></button>
+      </div>
+      <div id="selections" role="group" aria-label="选择龙鳞"></div>
+      <button id="origin" class="edge"><svg><use href="#spark"/></svg>缘起</button>
+      <button id="turnHint" class="edge"><svg><use href="#tilt"/></svg><span>拖动翻看鳞背</span></button>
+    </section>
+    <section class="page" id="compose" aria-labelledby="composeTitle" inert aria-hidden="true">
+      <button class="back" id="back"><svg class="arr"><use href="#arrow"/></svg>重选龙鳞</button>
+      <div class="writer">
+        <p class="eyebrow"><i></i><span id="motif"></span><i></i></p>
+        <h2 id="composeTitle" tabindex="-1">许下心愿</h2>
+        <label for="wishText" class="sr">写下心愿，最多四十八字，也可以在心里默念</label>
+        <div class="letter">
+          <textarea id="wishText" rows="3" placeholder="写下心愿，或在心里默念……" autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="privacy"></textarea>
+          <div class="letter-tools"><button id="inspire"><svg><use href="#swap"/></svg><span>借一句</span></button><span class="counter" id="counter">0 / 48</span></div>
+          <label class="sign-row" for="signature"><span>署名</span><input id="signature" type="text" placeholder="选填，留空匿名" autocomplete="off" spellcheck="false" aria-describedby="privacy"></label>
+        </div>
+        <div class="choices">
+          <label class="store"><input type="checkbox" id="keep" checked><i><svg><use href="#check"/></svg></i><span>记入本机愿簿</span></label>
+          <label class="store" id="publishChoice" hidden><input type="checkbox" id="publish" autocomplete="off"><i><svg><use href="#check"/></svg></i><span>公开到星图</span></label>
+        </div>
+        <p class="privacy" id="privacy" aria-live="polite">愿文和署名只留在此浏览器。</p>
+        <button class="primary" id="inscribe">封入龙鳞<svg><use href="#ink"/></svg></button>
+      </div>
+    </section>
+    <section id="seal" class="page" aria-labelledby="sealed" inert aria-hidden="true">
+      <button id="revise" class="back"><svg class="arr"><use href="#arrow"/></svg>再改一改</button>
+      <div class="closing">
+        <p class="eyebrow" id="sealed" tabindex="-1"><i></i><span id="sealedName"></span><i></i></p>
+        <p class="gesture" id="gesture">轻轻向上滑动龙鳞，或点下方送出。</p>
+        <button class="primary" id="entrust"><span>托付应龙</span><svg><use href="#send"/></svg></button>
+      </div>
+    </section>
+    <div id="scrollField" aria-hidden="true" tabindex="-1"><div></div></div>
+    <section id="journey" class="page" aria-label="应龙携愿" aria-describedby="travelHelp" tabindex="-1" inert aria-hidden="true">
+      <span id="travelHelp" class="sr">滚动或上滑前进，反向滑动可回看，也可按上下方向键。</span>
+      <div id="verse" aria-live="polite" aria-atomic="true">
+        <h2 id="verseName"></h2>
+        <p id="subtitle"></p>
+      </div>
+      <button id="nextScene" aria-label="下一幕" data-first="true" data-busy="true">
+        <span class="wheelCue">滚动继续</span><span class="swipeCue">上滑继续</span>
+        <svg viewBox="0 0 26 20" aria-hidden="true"><path opacity=".48" d="m3 3 10 8L23 3"/><path d="m3 9 10 8L23 9"/></svg>
+      </button>
+    </section>
+    <section id="receive" class="page" aria-label="应龙星图" inert aria-hidden="true">
+      <div id="starPoints" role="group" aria-label="点亮的心愿"></div>
+      <div class="sky-copy">
+        <h2 id="call" tabindex="-1">万家心愿，汇成应龙星座。</h2>
+        <p id="starHint" role="status"></p>
+        <button id="catch" class="answer-link"><span>找到你的星辰</span><svg class="arr"><use href="#arrow"/></svg></button>
+      </div>
+      <div class="sky-tools"><button id="refreshStars" hidden><svg><use href="#swap"/></svg>刷新星图</button><button id="moreStars" hidden>再看一组<svg class="arr"><use href="#arrow"/></svg></button></div>
+    </section>
+    <section id="finish" class="page" aria-labelledby="answerTitle" inert aria-hidden="true">
+      <div class="result">
+        <button id="zoom" aria-label="放大愿笺" aria-haspopup="dialog"><img alt="我的愿笺" id="print"></button>
+        <div class="answer">
+          <p id="echo" class="eyebrow"><i></i>你的星辰<i></i></p>
+          <h2 id="answerTitle" tabindex="-1">心愿已启程</h2>
+          <p id="poem"></p>
+          <p id="place"></p>
+          <button id="withdrawCard" class="withdraw" hidden>撤下公开心愿</button>
+          <div class="result-actions">
+            <button class="primary" id="download"><svg><use href="#save"/></svg>保存愿笺</button>
+            <button class="soft" id="replay"><svg><use href="#swap"/></svg>重看送愿</button>
+          </div>
+          <button id="again" class="minor">再许一愿<svg class="arr"><use href="#arrow"/></svg></button>
+          <button id="returnBook" class="minor" hidden>返回愿簿<svg class="arr"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <div id="message" role="status"></div>
+    <div id="announce" aria-live="polite" class="sr"></div>
+  </main>
+
+  <dialog id="starDialog" aria-labelledby="starName">
+    <button class="close" aria-label="关闭心愿"><svg><use href="#cross"/></svg></button>
+    <p id="starState" class="eyebrow"></p>
+    <img id="starSeal" alt="心愿鳞片" width="1080" height="1920">
+    <h2 class="sr" id="starName"></h2>
+    <div class="star-actions"><a id="saveStar" class="primary" download><svg><use href="#save"/></svg>保存愿笺</a><button id="backChart" class="soft">返回星图</button></div>
+    <button id="takeCard" class="minor">查看寄语与重播</button>
+    <button id="withdrawStar" class="withdraw" hidden>撤下公开心愿</button>
+  </dialog>
+  <dialog id="withdrawDialog" aria-labelledby="withdrawQuestion">
+    <h2 id="withdrawQuestion">从星图撤下这片鳞？</h2>
+    <p>其他人刷新后将看不到这条心愿。本机愿笺会保留。</p>
+    <div class="choice"><button class="soft close">取消</button><button class="soft danger" id="withdrawYes">确认撤下</button></div>
+    <p id="withdrawNote" role="status"></p>
+  </dialog>
+  <dialog id="legend" aria-labelledby="loreTitle">
+    <button class="close" aria-label="关闭缘起"><svg><use href="#cross"/></svg></button>
+    <div class="reading">
+      <p class="eyebrow"><i></i>一鳞一愿<i></i></p>
+      <h2 id="loreTitle">缘起</h2>
+      <p>那场春雨过后，湖上浮起五片龙鳞。</p>
+      <p>有人捧着一片，说了句「盼他早些回来」。<br>天边便有一颗星，向家的方向挪了挪。</p>
+      <p>后来，大家都学会了对着龙鳞说心事。<br>说不出口的，握在手心也好。</p>
+      <div class="ornament">✦</div>
+      <a href="https://asteroid-1.github.io/yinglong-rain/" target="_blank" rel="noopener noreferrer">去看那场雨 ·《应龙·唤雨》<svg class="arr"><use href="#arrow"/></svg></a>
+    </div>
+  </dialog>
+  <dialog id="library" aria-labelledby="journalTitle">
+    <button class="close" aria-label="关闭愿簿"><svg><use href="#cross"/></svg></button>
+    <div class="library-top">
+      <h2 id="journalTitle">愿簿</h2>
+      <p id="locality">仅在当前浏览器保存，清除网站数据后会消失。</p>
+    </div>
+    <div id="records"></div>
+    <button class="minor" id="newWish">许一个新愿<svg class="arr"><use href="#arrow"/></svg></button>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="ask">
+    <h2 id="ask">从愿簿移除这张愿笺？</h2>
+    <p id="removeNote">移除后无法恢复，已下载的图片会保留。</p>
+    <div class="choice"><button class="soft close">取消</button><button id="remove" class="soft danger">移除愿笺</button></div>
+  </dialog>
+  <dialog id="lightbox" aria-label="愿笺大图">
+    <button class="close" aria-label="关闭大图"><svg><use href="#cross"/></svg></button>
+    <img id="enlarged" alt="愿笺大图">
+    <p>长按图片或右键可保存</p>
+    <a id="saveFile" class="minor" download><svg><use href="#save"/></svg>下载原图</a>
+  </dialog>
+  <audio id="music" src="assets/strings.mp3" preload="none" loop></audio>
+  <audio id="wind" src="assets/wind.mp3" preload="none"></audio>
+  <audio id="chime" src="assets/jade.mp3" preload="none"></audio>
+  <noscript>请启用 JavaScript，选一片应龙的鳞。</noscript>
+</body>
+</html>
