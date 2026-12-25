@@ -7,12 +7,13 @@
   <meta name="description" content="应龙留给人间五片龙鳞。选一片喜欢的，把心愿交给它，留一张属于自己的愿笺。">
   <title>一鳞一愿 · 应龙</title>
   <link rel="icon" href="data:,">
-  <link rel="preload" href="assets/title.webp" as="image">
+  <link rel="preload" as="image" imagesrcset="assets/title-home.webp 1086w, assets/title.webp 2172w" imagesizes="(max-aspect-ratio: 1/1) min(69vw,32vh), (max-width: 620px) min(69vw,32vh), min(42vw,78vh)">
   <link rel="preload" href="assets/serif.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=seal2">
-  <script src="wish.js?v=homefirst2" defer></script>
+  <link rel="stylesheet" href="style.css?v=firstpaint3">
+  <link rel="preload" href="assets/home-scale.webp" as="image">
+  <link rel="preload" href="assets/home-swatches.webp" as="image">
 </head>
-<body>
+<body data-boot>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol viewBox="0 0 24 24" id="book"><path d="M3.5 4.3C6.3 3.9 10 4.5 12 6.3C14.2 4.5 17.3 4.1 20.5 4.3V18c-3.2-.2-6.2.2-8.5 2.1-2.1-1.9-5.9-2.5-8.5-2.1ZM12 6.3v13.8M6 8l3.4.8M6 11l3.4.9M18 8l-3.4.8M18 11l-3.4.9"/></symbol>
     <symbol viewBox="0 0 32 18" id="arrow"><path d="M.7 9h29M21.8 3.5C23.2 6.6 27.5 8.4 30 9c-2.5.7-6.9 2.4-8.2 5.6"/></symbol>
@@ -55,16 +56,16 @@
         </button>
       </div>
     </header>
-    <button id="gem" aria-label="翻看鳞背" title="拖动或轻点翻面" aria-pressed="false"></button>
+    <button id="gem" aria-label="翻看鳞背" title="拖动或轻点翻面" aria-pressed="false"><img class="home-scale" alt="" src="assets/home-scale.webp"></button>
     <canvas id="dust" aria-hidden="true"></canvas>
     <section class="page home" id="choose" aria-labelledby="name">
       <div class="lead">
-        <h1 id="name"><img id="titleArt" src="assets/title.webp" fetchpriority="high" alt="一鳞一愿"><span class="seal" aria-hidden="true"><span>應</span><span>龍</span></span></h1>
+        <h1 id="name"><img id="titleArt" src="assets/title-home.webp" srcset="assets/title-home.webp 1086w, assets/title.webp 2172w" sizes="(max-aspect-ratio: 1/1) min(69vw,32vh), (max-width: 620px) min(69vw,32vh), min(42vw,78vh)" width="2172" height="724" fetchpriority="high" alt="一鳞一愿"><span class="seal" aria-hidden="true"><span>應</span><span>龍</span></span></h1>
         <p class="en" lang="en"><i></i>A Scale, A Wish<i></i></p>
         <p class="intro">选一片龙鳞，托应龙捎去心愿。</p>
         <button class="primary" id="begin">许下心愿<svg class="arr"><use href="#arrow"/></svg></button>
       </div>
-      <div id="selections" role="group" aria-label="选择龙鳞"></div>
+      <div id="selections" role="group" aria-label="选择龙鳞"><button type="button" aria-label="平安" aria-pressed="true" style="--hue:#87fce4;--swatch:0%"><i class="home-swatch" aria-hidden="true"></i><span>平安</span></button><button type="button" aria-label="前程" aria-pressed="false" style="--hue:#ffda85;--swatch:25%"><i class="home-swatch" aria-hidden="true"></i><span>前程</span></button><button type="button" aria-label="相守" aria-pressed="false" style="--hue:#ffa39b;--swatch:50%"><i class="home-swatch" aria-hidden="true"></i><span>相守</span></button><button type="button" aria-label="团圆" aria-pressed="false" style="--hue:#d8efff;--swatch:75%"><i class="home-swatch" aria-hidden="true"></i><span>团圆</span></button><button type="button" aria-label="自在" aria-pressed="false" style="--hue:#dec0ff;--swatch:100%"><i class="home-swatch" aria-hidden="true"></i><span>自在</span></button></div>
       <button id="origin" class="edge"><svg><use href="#spark"/></svg>缘起</button>
       <button id="turnHint" class="edge"><svg><use href="#tilt"/></svg><span>拖动翻看鳞背</span></button>
     </section>
@@ -188,6 +189,40 @@
   <audio id="music" src="assets/strings.mp3" preload="none" loop></audio>
   <audio id="wind" src="assets/wind.mp3" preload="none"></audio>
   <audio id="chime" src="assets/jade.mp3" preload="none"></audio>
+  <script>
+  (() => {
+    let pending=null,started=false;
+    const get=id=>document.getElementById(id);
+    if(location.origin==='https://asteroid-1.github.io')get('browse').hidden=false;
+    function hold(e){
+      const button=e.target.closest('button');
+      if(!button)return;
+      e.preventDefault();e.stopImmediatePropagation();pending=button;
+      const msg=get('message');msg.textContent='正在准备龙鳞…';msg.classList.add('show');
+    }
+    document.addEventListener('click',hold,true);
+    window.addEventListener('wish:ready',()=>{
+      document.body.removeAttribute('data-boot');
+      document.removeEventListener('click',hold,true);
+      get('message').classList.remove('show');
+      if(pending?.isConnected)pending.click();
+    },{once:true});
+    function start(){
+      if(started)return;started=true;
+      const echo=new Image();echo.decoding='async';echo.fetchPriority='high';
+      window.__wishEcho=echo;echo.src='assets/pose-2.webp';
+      const script=document.createElement('script');
+      script.src='wish.js?v=firstpaint3';script.async=true;
+      script.onerror=()=>{
+        const msg=get('message');msg.textContent='龙鳞加载失败，请刷新后重试。';msg.classList.add('show');
+      };
+      document.head.append(script);
+    }
+    const afterPaint=()=>requestAnimationFrame(()=>requestAnimationFrame(start));
+    if(document.readyState==='complete')afterPaint();
+    else window.addEventListener('load',afterPaint,{once:true});
+  })();
+  </script>
   <noscript>请启用 JavaScript，选一片应龙的鳞。</noscript>
 </body>
 </html>
