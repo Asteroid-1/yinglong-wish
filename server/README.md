@@ -10,4 +10,4 @@ python -B -X utf8 server/星图服务.py
 
 服务只监听本机。首次运行会复制随附的 SQLite 数据库作为独立的工作副本，保存在用户数据目录的 `Yinglong/WishStarsDemo` 下。可用 `--port` 选择端口，或用 `--db` 指定其他数据库文件。新建的自定义数据库为空。
 
-随附数据库与[网页版星图](../docs/stars.json)初始均为空。网页版读取静态快照，本机新增的心愿不会同步至 GitHub。
+随附数据库与[网页版星图](../docs/stars.json)初始均为空。线上星图由 Cloudflare Workers 和 D1 提供。本机新增的心愿只写入本机工作副本，不会同步至线上星图。
