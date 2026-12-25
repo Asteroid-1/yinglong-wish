@@ -26,8 +26,8 @@
     @keyframes wishScale{0%,100%{opacity:.65;transform:translateY(1px) scale(.95)}50%{opacity:1;transform:translateY(-3px) scale(1.04)}}
     @media(prefers-reduced-motion:reduce){#wishLoader .loading-orbit,#wishLoader .loading-scale{animation:none}#wishLoader{transition:none}}
   </style>
-  <link id="wishStyle" rel="stylesheet" href="style.css?v=starzoom4" media="print" onload="this.media='all'">
-  <link rel="preload" href="wish.js?v=starzoom4" as="script" fetchpriority="high">
+  <link id="wishStyle" rel="stylesheet" href="style.css?v=wishbook1" media="print" onload="this.media='all'">
+  <link rel="preload" href="wish.js?v=wishbook1" as="script" fetchpriority="high">
 </head>
 <body data-loading>
   <div id="wishLoader" aria-label="正在加载一鳞一愿" role="status" aria-live="polite">
@@ -207,12 +207,26 @@
   </dialog>
   <dialog id="library" aria-labelledby="journalTitle">
     <button class="close" aria-label="关闭愿簿"><svg><use href="#cross"/></svg></button>
-    <div class="library-top">
-      <h2 id="journalTitle">愿簿</h2>
-      <p id="locality">仅在当前浏览器保存，清除网站数据后会消失。</p>
+    <div class="journal-cover">
+      <div class="journal-cover-copy">
+        <p class="journal-kicker"><span></span>一鳞一愿<span></span></p>
+        <h2 id="journalTitle">愿簿</h2>
+        <p class="journal-subtitle">一念成愿，一愿成星。</p>
+      </div>
+      <div class="journal-dragon" aria-hidden="true"></div>
+      <div class="journal-cover-seal" aria-hidden="true"><svg><use href="#spark"/></svg></div>
+      <p class="journal-colophon">珍藏每一份心念</p>
     </div>
-    <div id="records"></div>
-    <button class="minor" id="newWish">许一个新愿<svg class="arr"><use href="#arrow"/></svg></button>
+    <section class="journal-pages" aria-label="所藏心愿">
+      <div class="journal-heading">
+        <h3>所藏心愿</h3><span id="journalCount" aria-live="polite"></span>
+      </div>
+      <div id="records"></div>
+      <footer class="journal-footer">
+        <button class="minor" id="newWish">许一个新愿<svg class="arr"><use href="#arrow"/></svg></button>
+        <p id="locality">仅在当前浏览器保存，清除网站数据后会消失。</p>
+      </footer>
+    </section>
   </dialog>
   <dialog id="confirm" aria-labelledby="ask">
     <h2 id="ask">从愿簿移除这张愿笺？</h2>
@@ -252,7 +266,7 @@
     function start(){
       if(started)return;started=true;
       const script=document.createElement('script');
-      script.src='wish.js?v=starzoom4';script.async=true;
+      script.src='wish.js?v=wishbook1';script.async=true;
       script.onerror=()=>fail('龙鳞未能加载，请重新加载');
       document.head.append(script);
     }
