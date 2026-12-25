@@ -26,8 +26,8 @@
     @keyframes wishScale{0%,100%{opacity:.65;transform:translateY(1px) scale(.95)}50%{opacity:1;transform:translateY(-3px) scale(1.04)}}
     @media(prefers-reduced-motion:reduce){#wishLoader .loading-orbit,#wishLoader .loading-scale{animation:none}#wishLoader{transition:none}}
   </style>
-  <link id="wishStyle" rel="stylesheet" href="style.css?v=loader1" media="print" onload="this.media='all'">
-  <link rel="preload" href="wish.js?v=loader1" as="script" fetchpriority="high">
+  <link id="wishStyle" rel="stylesheet" href="style.css?v=starzoom1" media="print" onload="this.media='all'">
+  <link rel="preload" href="wish.js?v=starzoom1" as="script" fetchpriority="high">
 </head>
 <body data-loading>
   <div id="wishLoader" aria-label="正在加载一鳞一愿" role="status" aria-live="polite">
@@ -147,7 +147,13 @@
       </button>
     </section>
     <section id="receive" class="page" aria-label="应龙星图" inert aria-hidden="true">
+      <div id="starPan" tabindex="0" role="region" aria-label="应龙星图，可拖动或缩放；方向键移动，正负号缩放，零键复位"></div>
       <div id="starPoints" role="group" aria-label="点亮的心愿"></div>
+      <div id="starZoomControls" role="group" aria-label="星图缩放">
+        <button id="starMinus" type="button" aria-label="缩小星图">−</button>
+        <button id="starReset" type="button" aria-label="重置星图视图">100%</button>
+        <button id="starPlus" type="button" aria-label="放大星图">+</button>
+      </div>
       <div class="sky-copy">
         <h2 id="call" tabindex="-1">万家心愿，汇成应龙星座。</h2>
         <p id="starHint" role="status"></p>
@@ -251,7 +257,7 @@
     function start(){
       if(started)return;started=true;
       const script=document.createElement('script');
-      script.src='wish.js?v=loader1';script.async=true;
+      script.src='wish.js?v=starzoom1';script.async=true;
       script.onerror=()=>fail('龙鳞未能加载，请重新加载');
       document.head.append(script);
     }
